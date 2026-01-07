@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}User Register | Jangosell{% endblock %}
+
+{% block content %}
+
+	<!-- Start Banner Area -->
+	<section class="banner-area organic-breadcrumb">
+		<div class="container">
+			<div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+				<div class="col-first">
+					<h1>User Register</h1>
+					<nav class="d-flex align-items-center">
+						<a href="index.html">Home<span class="lnr lnr-arrow-right"></span></a>
+						<a href="category.html">Login/Register</a>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- End Banner Area -->
+
+	{% load static %}
+<!--================User Registration Box Area =================-->
+<section class="login_box_area section_gap">
+	<div class="container">
+		<div class="row">
+
+			<!-- LEFT IMAGE -->
+			<div class="col-lg-6">
+				<div class="login_box_img">
+					<img class="img-fluid" src="{% static 'img/login.jpg' %}" alt="">
+					<div class="hover">
+						<h4>Already have an account?</h4>
+						<p>Login to access your dashboard</p>
+						<a class="primary-btn" href="/login/">Login</a>{% comment %}  important {% endcomment %}
+					</div>
+				</div>
+			</div>
+
+			<!-- REGISTRATION FORM -->
+			<div class="col-lg-6">
+				<div class="login_form_inner">
+					<h3>Create User Account</h3>
+
+					<form class="row login_form"
+						  method="post"
+						  enctype="multipart/form-data"
+						  action="/user-register/">
+
+						{% csrf_token %}
+
+						<div class="col-md-12 form-group">
+							<input type="text" class="form-control" name="name"
+								   placeholder="Full Name" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="email" class="form-control" name="email"
+								   placeholder="Email Address" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="text" class="form-control" name="phone"
+								   placeholder="Mobile Number" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="text" class="form-control" name="state"
+								   placeholder="State" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="text" class="form-control" name="district"
+								   placeholder="District" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<select class="form-control" name="gender" required>
+								<option value="">Select Gender</option>
+								<option value="male">Male</option>
+								<option value="female">Female</option>
+								<option value="other">Other</option>
+							</select>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="text" class="form-control" name="pincode"
+								   placeholder="Pincode" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<textarea class="form-control" name="address"
+									  placeholder="Address" rows="2" required></textarea>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<input type="password" class="form-control" name="password"
+								   placeholder="Password" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<label>Upload Profile Image</label>
+							<input type="file" class="form-control" name="iimage" required>
+						</div>
+
+						<div class="col-md-12 form-group">
+							<button type="submit" class="primary-btn">
+								Register
+							</button>
+						</div>
+
+					</form>
+
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+<!--================End Registration Area =================-->
+{% endblock %}
